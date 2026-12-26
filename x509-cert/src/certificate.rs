@@ -145,23 +145,23 @@ pub struct TbsCertificateInner<P: Profile = Rfc5280> {
     /// require later versions. Care should be taken in order to ensure
     /// standards compliance.
     #[asn1(context_specific = "0", default = "Default::default")]
-    pub(crate) version: Version,
+    pub version: Version,
 
-    pub(crate) serial_number: SerialNumber<P>,
-    pub(crate) signature: AlgorithmIdentifier,
-    pub(crate) issuer: Name,
-    pub(crate) validity: Validity<P>,
-    pub(crate) subject: Name,
-    pub(crate) subject_public_key_info: SubjectPublicKeyInfo,
+    pub serial_number: SerialNumber<P>,
+    pub signature: AlgorithmIdentifier,
+    pub issuer: Name,
+    pub validity: Validity<P>,
+    pub subject: Name,
+    pub subject_public_key_info: SubjectPublicKeyInfo,
 
     #[asn1(context_specific = "1", tag_mode = "IMPLICIT", optional = "true")]
-    pub(crate) issuer_unique_id: Option<BitString>,
+    pub issuer_unique_id: Option<BitString>,
 
     #[asn1(context_specific = "2", tag_mode = "IMPLICIT", optional = "true")]
-    pub(crate) subject_unique_id: Option<BitString>,
+    pub subject_unique_id: Option<BitString>,
 
     #[asn1(context_specific = "3", tag_mode = "EXPLICIT", optional = "true")]
-    pub(crate) extensions: Option<ext::Extensions>,
+    pub extensions: Option<ext::Extensions>,
 }
 
 impl<P: Profile> TbsCertificateInner<P> {
@@ -331,9 +331,9 @@ pub type Certificate = CertificateInner<Rfc5280>;
 #[derive(Clone, Debug, Eq, PartialEq, Sequence, ValueOrd)]
 #[allow(missing_docs)]
 pub struct CertificateInner<P: Profile = Rfc5280> {
-    pub(crate) tbs_certificate: TbsCertificateInner<P>,
-    pub(crate) signature_algorithm: AlgorithmIdentifier,
-    pub(crate) signature: BitString,
+    pub tbs_certificate: TbsCertificateInner<P>,
+    pub signature_algorithm: AlgorithmIdentifier,
+    pub signature: BitString,
 }
 
 impl<P: Profile> CertificateInner<P> {
